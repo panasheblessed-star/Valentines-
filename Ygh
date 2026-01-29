@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine? 💖</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #ffe6eb;
+    }
+
+    h1 {
+      font-size: 2.5em;
+    }
+
+    .buttons {
+      margin-top: 40px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      margin: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    #yes {
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      transform: scale(1);
+    }
+
+    #no {
+      background-color: #cccccc;
+      border: none;
+      border-radius: 10px;
+      transform: scale(1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Will you be my Valentine? 💘</h1>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">YES 💕</button>
+    <button id="no" onclick="noClicked()">NO 😐</button>
+  </div>
+
+  <script>
+    let noScale = 1;
+    let yesScale = 1;
+
+    const noMessages = [
+      "NO 😐",
+      "Are you sure? 😶",
+      "Think again 🥺",
+      "Come on 😭",
+      "Don't do this 😩",
+      "Last chance 😵"
+    ];
+
+    let clickCount = 0;
+
+    function noClicked() {
+      noScale -= 0.15;
+      yesScale += 0.2;
+
+      document.getElementById("no").style.transform = `scale(${noScale})`;
+      document.getElementById("yes").style.transform = `scale(${yesScale})`;
+
+      document.getElementById("no").innerText =
+        noMessages[Math.min(clickCount, noMessages.length - 1)];
+
+      clickCount++;
+
+      if (noScale <= 0.3) {
+        document.getElementById("no").style.display = "none";
+      }
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <h1>YAYYY!! 💖🥹</h1>
+        <p style="font-size: 1.5em;">Best decision ever.</p>
+        <p style="font-size: 1.2em;">See you on Valentine’s Day 🌹</p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
